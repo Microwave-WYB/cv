@@ -51,9 +51,6 @@ UC San Diego
 - Built the Android collection app as a programmable BLE platform: a scripting interface defines custom central and peripheral behavior, turning commodity phones into configurable scanners and test devices
 - Presented the observatory design (observe, investigate, validate, monitor) at the CNS Research Review as a path from one-off manual investigations to continuous ecosystem monitoring
 
-*BLE-VM: Programmable Virtual BLE Environment* #h(1fr) 2025 to Present
-- Designed a virtual BLE environment in which a spoofed device's advertising, GATT services, and authentication flow are defined in scripts, decoupling protocol experiments from physical hardware
-- Structured the system as a platform-independent core with thin Android and Linux execution layers, so the same device script runs in the lab and in the field
 
 == Industry Experience
 #chiline()
