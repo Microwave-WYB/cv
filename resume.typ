@@ -19,6 +19,8 @@ y2wei\@ucsd.edu |
 
 I am a PhD student at UC San Diego focusing on IoT security, automotive security, and cybersecurity. I design and build scalable systems from scratch to support real-world security measurement, analysis, and evaluation.
 
+*Languages:* Python, Rust, C/C++, Go, Kotlin, TypeScript · *Security:* Android and .NET reverse engineering, Ghidra, BLE protocol analysis · *Systems:* PostgreSQL/PostGIS, Docker, Polars, Android
+
 == Education
 #chiline()
 
@@ -28,14 +30,6 @@ Ph.D. in Computer Science and Engineering #h(1fr) La Jolla, CA
 *University of California, San Diego* #h(1fr) Sept. 2019 to June 2023 \
 B.S. in Computer Science and Engineering #h(1fr) La Jolla, CA
 
-== Skills
-#chiline()
-
-*Languages:* Python, Rust, C/C++
-
-*Systems & Data:* Polars, PostgreSQL/PostGIS, Docker, Android Development
-
-*Security:* Android Reverse Engineering, .NET Reverse Engineering, Ghidra, BLE Protocol Analysis
 
 == Professional Experience
 #chiline()
