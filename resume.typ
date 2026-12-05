@@ -52,6 +52,11 @@ UC San Diego
 - Presented the observatory design (observe, investigate, validate, monitor) at the CNS Research Review as a path from one-off manual investigations to continuous ecosystem monitoring
 
 
+*VAAS (Victim as a Service): LLM Scam Honeypot* #h(1fr) Mar. 2026 to Present
+- Designed an LLM-driven honeypot platform that poses as a scam victim and conducts automated conversations with scammers at scale, turning ephemeral chat interactions into a structured dataset for studying scam operations
+- Structured the system so every conversation is captured with its full interaction context, enabling repeatable analysis of scam strategies, scripts, and escalation patterns across campaigns rather than one-off anecdotes
+- Built the platform end to end (Rust service backend, operator frontend, messaging-channel integration) as reusable research infrastructure for social-engineering measurement
+
 == Industry Experience
 #chiline()
 
@@ -63,10 +68,6 @@ UC San Diego
 == Projects
 #chiline()
 
-*VAAS (Victim as a Service): LLM Scam Honeypot* #h(1fr) Mar. 2026 to Present
-- Designed an LLM-driven honeypot platform that poses as a scam victim and conducts automated conversations with scammers at scale, turning ephemeral chat interactions into a structured dataset for studying scam operations
-- Structured the system so every conversation is captured with its full interaction context, enabling repeatable analysis of scam strategies, scripts, and escalation patterns across campaigns rather than one-off anecdotes
-- Built the platform end to end (Rust service backend, operator frontend, messaging-channel integration) as reusable research infrastructure for social-engineering measurement
 
 *Teaching Assistant, CSE 124/224 Networked Services* #h(1fr) Spring 2025
 - Built the distributed-sorting assignment, autograder, and containerized grading infrastructure for 500+ students
