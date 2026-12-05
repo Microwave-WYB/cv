@@ -65,7 +65,7 @@ UC San Diego
 - Modeled validation data around failure classification and root-cause triage, cutting the manual work needed to localize build failures and enabling future automated triage
 - Identified a security vulnerability during firmware-tools development and coordinated responsible disclosure with the Product Security team through investigation and remediation
 
-== Projects
+== Teaching
 #chiline()
 
 
