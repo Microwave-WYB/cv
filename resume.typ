@@ -15,53 +15,68 @@
 y2wei\@ucsd.edu |
 #link("https://github.com/Microwave-WYB")[github.com/Microwave-WYB] |
 #link("https://linkedin.com/in/yibo-wei-05616322a")[LinkedIn] |
-9500 Gilman Drive
+#link("https://yibo-wei.com")[yibo-wei.com]
 
-I am a PhD student at UC San Diego focusing on IoT security, automotive security, and cybersecurity. I design and build scalable systems from scratch to support real-world security measurement, analysis, and evaluation.
-
-*Languages:* Python, Rust, C/C++, Go, Kotlin, TypeScript · *Security:* Android and .NET reverse engineering, Ghidra, BLE protocol analysis · *Systems:* PostgreSQL/PostGIS, Docker, Polars, Android
-
-== Education
-#chiline()
-
-*University of California, San Diego* #h(1fr) Sept. 2023 to Present \
-Ph.D. in Computer Science and Engineering #h(1fr) La Jolla, CA
-
-*University of California, San Diego* #h(1fr) Sept. 2019 to June 2023 \
-B.S. in Computer Science and Engineering #h(1fr) La Jolla, CA
-
-
-== Professional Experience
-#chiline()
-
-*Zoox: Software Engineer Intern, Firmware Tools* #h(1fr) June 2026 to Sept. 2026 \
-- Built data pipelines that transform raw vehicle firmware validation outputs into *Delta Lake* tables on *Amazon S3* and *Databricks*
-- Identified a *security vulnerability* in the course of firmware-tools development and coordinated *responsible disclosure* with the Product Security team for investigation and remediation
-- Structured validation data to accelerate failure investigation, classification, and root-cause triage
-- Established a data foundation for faster build-failure analysis and future automated triage tooling
+PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study the security of Bluetooth Low Energy ecosystems and design the measurement systems needed to evaluate them at population scale: data collection pipelines, analysis platforms, and reproducible research infrastructure that turn real-world observations into verifiable security findings.
 
 == Publications
 #chiline()
 
 #link("https://bleauto.sysnet.ucsd.edu/")[*BLE Theft Auto: Evaluating the Security of Aftermarket BLE-based Automotive Remote Control Systems*] \
-*35th USENIX Security*; *DEF CON 34*; #link("https://www.cve.org/CVERecord?id=CVE-2026-18411")[*CVE-2026-18411*] #h(1fr) 2026
-- Co-led the study of pairing, authentication, and encryption in 6 aftermarket BLE vehicle-control systems, identifying critical vulnerabilities in 3 that expose an estimated 2.9 million vehicles
-- Reverse engineered custom application-layer security protocols and implemented attacks demonstrating unauthorized vehicle control
-- Engineered a deterministic, end-to-end source-to-paper build system using *DVC* and *mise*, reproducing the complete paper and its artifacts from versioned inputs; awarded all 3 USENIX artifact badges
-- Coordinated responsible disclosure with affected vendors, prompting security improvements to a widely deployed system
+Jerry Yu\*, Yibo Wei\*, Sumanth Rao, Mohak Vaswani, Jefferson Chien, Christian Dameff, Nishant Bhaskar, and Aaron Schulman. *35th USENIX Security Symposium*, 2026. #h(1fr) \*Equal contribution
+- All three USENIX artifact badges (Available, Functional, Reproduced); #link("https://www.cve.org/CVERecord?id=CVE-2026-18411")[CVE-2026-18411]
+- Presented at DEF CON 34; covered by WIRED and BBC News
 
-== Research Projects
+== Talks
 #chiline()
 
-*VAAS (Victim as a Service): LLM Scam Honeypot* #h(1fr) Mar. 2026 to Present \
-- Built an LLM-driven automated honeypot platform for studying social-media scams and collecting scam interaction data
-- Implemented the backend entirely in *Rust* with a *Vite* frontend for operating the research platform
-- Designed the system to support repeatable analysis of scam strategies and interaction patterns
+*Toward a Continuous, Ecosystem-Scale Bluetooth Security Observatory* #h(1fr) Oct. 2026 \
+CNS Research Review, UC San Diego
 
-*Cluetooth: BLE Security Research Infrastructure* #h(1fr) Feb. 2024 to Present \
-- Architected an end-to-end BLE collection and analysis platform managing more than 10 million advertisements globally and supporting research that led to the discovery of multiple vulnerabilities
-- Built an Android scanner with its core data-processing pipeline written entirely in *Rust*, using *Polars* for high-efficiency processing of BLE advertisements
-- Implemented a *Rust*-based Lua scripting interface for defining custom BLE central and peripheral behavior, turning the Android app into a programmable universal BLE remote and peripheral
-- Designed a scalable storage pipeline using *Firestore* and Parquet datasets hosted on *Google Cloud Storage*
-- Developed a standalone *Python* ingest job using *Polars* for high-throughput transformation and loading of collected BLE data
-- Defined the separate *PostgreSQL* and *PostGIS* database through version-controlled migrations, enabling reliable schema evolution and geolocation queries with OpenStreetMap data
+== Research Experience
+#chiline()
+
+*BLE Theft Auto: Aftermarket Vehicle-Control Security* #h(1fr) 2024 to 2026 \
+Co-lead, UC San Diego
+- Designed the study methodology for evaluating pairing, authentication, and encryption across 6 aftermarket BLE vehicle-control systems, identifying critical vulnerabilities in 3 that expose an estimated 2.9 million vehicles
+- Developed a population-estimation method that combines crowdsourced BLE wardriving data with vehicle-registration statistics to measure vulnerability exposure at fleet scale, rather than reporting per-device findings alone
+- Reverse engineered proprietary application-layer security protocols and built working attacks demonstrating unauthorized vehicle control, validating that the protocol flaws were exploitable end to end
+- Designed a deterministic source-to-paper build system (versioned inputs, one-command reproduction of paper and artifacts) so every result in the paper could be independently reproduced
+- Coordinated responsible disclosure with affected vendors, prompting security improvements to a widely deployed system
+
+*Bluetooth Security Observatory* #h(1fr) Feb. 2024 to Present \
+UC San Diego
+- Architected an end-to-end platform for collecting and analyzing BLE advertisements at ecosystem scale (10M+ advertisements), structured as a pipeline of collection, ingest, storage, and geospatial analysis stages with version-controlled schema migrations
+- Designed the storage and query layer around PostGIS and OpenStreetMap data so device populations could be estimated along road networks and by region, supporting exposure measurement rather than raw packet inspection
+- Built the Android collection app as a programmable BLE platform: a scripting interface defines custom central and peripheral behavior, turning commodity phones into configurable scanners and test devices
+- Presented the observatory design (observe, investigate, validate, monitor) at the CNS Research Review as a path from one-off manual investigations to continuous ecosystem monitoring
+
+*BLE-VM: Programmable Virtual BLE Environment* #h(1fr) 2025 to Present
+- Designed a virtual BLE environment in which a spoofed device's advertising, GATT services, and authentication flow are defined in scripts, decoupling protocol experiments from physical hardware
+- Structured the system as a platform-independent core with thin Android and Linux execution layers, so the same device script runs in the lab and in the field
+
+== Industry Experience
+#chiline()
+
+*Zoox: Software Engineer Intern, Firmware Tools* #h(1fr) June 2026 to Sept. 2026
+- Designed data pipelines that transform raw vehicle firmware validation outputs into structured, queryable tables, giving engineers a single data foundation for failure investigation instead of per-run log files
+- Modeled validation data around failure classification and root-cause triage, cutting the manual work needed to localize build failures and enabling future automated triage
+- Identified a security vulnerability during firmware-tools development and coordinated responsible disclosure with the Product Security team through investigation and remediation
+
+== Projects
+#chiline()
+
+*VAAS (Victim as a Service): LLM Scam Honeypot* #h(1fr) Mar. 2026 to Present
+- Designed an LLM-driven honeypot platform that conducts automated conversations with scammers, structured so interaction data supports repeatable analysis of scam strategies rather than one-off transcripts
+
+*Teaching Assistant, CSE 124/224 Networked Services* #h(1fr) Spring 2025
+- Built the distributed-sorting assignment, autograder, and containerized grading infrastructure for 500+ students
+
+== Education
+#chiline()
+
+*University of California, San Diego* #h(1fr) Sept. 2023 to Present \
+Ph.D. in Computer Science and Engineering (expected 2028), advisor Aaron Schulman #h(1fr) La Jolla, CA
+
+*University of California, San Diego* #h(1fr) Sept. 2019 to June 2023 \
+B.S. in Computer Science and Engineering #h(1fr) La Jolla, CA
