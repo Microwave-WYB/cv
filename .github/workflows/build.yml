@@ -1,0 +1,16 @@
+name: Build resume
+on:
+  push:
+    branches: [main, typst-rewrite]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: mise run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yibo-wei-resume
+          path: build/yibo-wei-resume.pdf

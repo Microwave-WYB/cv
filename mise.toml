@@ -1,0 +1,16 @@
+[tools]
+typst = "0.15.1"
+
+[tasks.build]
+description = "Build the resume PDF"
+run = "mkdir -p build && typst compile resume.typ build/yibo-wei-resume.pdf"
+sources = ["resume.typ"]
+outputs = ["build/yibo-wei-resume.pdf"]
+
+[tasks.watch]
+description = "Watch the Typst source and rebuild the resume PDF"
+run = "mkdir -p build && typst watch resume.typ build/yibo-wei-resume.pdf"
+
+[tasks.clean]
+description = "Remove the generated resume PDF"
+run = "rm -rf build"
