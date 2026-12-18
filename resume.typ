@@ -17,7 +17,7 @@ y2wei\@ucsd.edu |
 #link("https://linkedin.com/in/yibo-wei-05616322a")[LinkedIn] |
 #link("https://yibo-wei.com")[yibo-wei.com]
 
-PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study how Bluetooth Low Energy is used in the wild through large-scale longitudinal measurement, from what devices do, to their security and privacy implications, to the supply chains behind them, and I build the infrastructure, including AI agents that automate investigations, that makes these studies possible: my infrastructure and estimation method showed an estimated 2.9 million vehicles exposed to aftermarket BLE remote-control vulnerabilities (USENIX Security 2026), and my observatory has collected 12.9M BLE advertisements. My goal is to turn this measurement evidence into better Bluetooth security standards.
+PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study how Bluetooth Low Energy is used in the wild, from what devices do to their security, privacy, and supply chains, through large-scale longitudinal measurement and the infrastructure, including AI agents, that makes it possible. My work found an estimated 2.9 million vehicles exposed to BLE remote-control attacks (USENIX Security 2026); my goal is to turn such evidence into better Bluetooth security standards.
 
 == Publications
 #chiline()
@@ -25,13 +25,13 @@ PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I 
 #link("https://bleauto.sysnet.ucsd.edu/")[*BLE Theft Auto: Evaluating the Security of Aftermarket BLE-based Automotive Remote Control Systems*] \
 Jerry Yu\*, Yibo Wei\*, Sumanth Rao, Mohak Vaswani, Jefferson Chien, Christian Dameff, Nishant Bhaskar, and Aaron Schulman. *35th USENIX Security Symposium*, 2026. #h(1fr) \*Equal contribution
 - All three USENIX artifact badges (Available, Functional, Reproduced); #link("https://www.cve.org/CVERecord?id=CVE-2026-18411")[CVE-2026-18411]
-- Presented at DEF CON 34; covered by WIRED and BBC News
+- Presented at DEF CON 34; covered by #link("https://www.wired.com/story/a-device-hidden-in-cars-across-the-us-leaves-them-vulnerable-to-hacking-and-paralysis-patch-it-now/")[WIRED] and BBC News
 
 == Research Experience
 #chiline()
 
 *BLE Theft Auto: Aftermarket Vehicle-Control Security* #h(1fr) 2024 to 2026 \
-Co-lead, UC San Diego
+UC San Diego
 - Built an unsupervised device-discovery pipeline: DBSCAN clustering over a layered distance on advertisement structure (fields, order, lengths, contents, name prefixes) grouped 4,314 candidate devices into 267 clusters, which seeded the paper's per-cluster case studies
 - Built on-road BLE measurement infrastructure with OpenStreetMap spatial queries, and a statistical estimator that infers a BLE product's deployment scale from MAC address patterns in crowdsourced wardriving data (WiGLE), validated against Rivian's publicly announced sales figures; estimated 2.9 million vehicles exposed to the vulnerabilities we found
 - Reverse engineered the proprietary application-layer security protocols of all 6 evaluated aftermarket systems (KARR jointly with a co-author), decompiling Android and .NET companion apps with jadx, ILSpy, and Ghidra, and built working attacks demonstrating unauthorized vehicle control end to end
