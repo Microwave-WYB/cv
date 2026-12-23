@@ -17,7 +17,7 @@ y2wei\@ucsd.edu |
 #link("https://linkedin.com/in/yibo-wei-05616322a")[LinkedIn] |
 #link("https://yibo-wei.com")[yibo-wei.com]
 
-PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study how Bluetooth Low Energy is used in the wild, from what devices do to their security, privacy, and supply chains, through large-scale longitudinal measurement and the infrastructure, including AI agents, that makes it possible. My work found an estimated 2.9 million vehicles exposed to BLE remote-control attacks (USENIX Security 2026); my goal is to turn such evidence into better Bluetooth security standards.
+PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study the security and privacy of wireless systems in the physical world. My work combines large-scale field measurement, protocol and binary reverse engineering, and automated, verifiable agent pipelines to uncover systemic flaws in deployed wireless devices and track whether fixes reach the field. My research exposed remote-control vulnerabilities affecting an estimated 2.9 million vehicles (USENIX Security 2026).
 
 == Publications
 #chiline()
@@ -30,44 +30,39 @@ Jerry Yu\*, Yibo Wei\*, Sumanth Rao, Mohak Vaswani, Jefferson Chien, Christian D
 == Research Experience
 #chiline()
 
+*Wireless Wiki: Large-Scale Wireless Security Observatory* #h(1fr) Feb. 2024 to Present \
+UC San Diego; paper in preparation
+- Leading a longitudinal measurement study of why deployed wireless devices repeatedly ship broken authentication. Link-layer pairing assumes one owner and one phone, leaving shared infrastructure (dealer-lot vehicles, building controllers, clinic equipment) to invent custom protocols. Auditing 184 public BLE product CVEs shows 73% bypass link-layer security altogether: shared devices ship broken hand-rolled authentication (59% vs. 22%), while personal devices ship none (57% vs. 18%; both _p_ < 10#super[-5])
+- Built a 17-month raw-payload wireless observatory to measure real-world deployment and post-disclosure remediation over the air. Five months after the vendor fix for CVE-2026-18411, 85% of observed on-road vehicles still broadcast the unpatched format, while dealer lots were 98% patched. The observatory also surfaced two hardware-verified disclosures in commercial refrigeration controllers and a clinical diagnostics hub
+- Designed a scalable, verifiable agent pipeline that turns raw wireless captures, companion software, and technical documents into an auditable device knowledge base (1,100+ products, 3× prior product-level coverage). Separating sandboxed evidence collection from mechanical quote and test-vector verification, paired with a lightweight auditor that re-scores the full graph in minutes when standards change, keeps per-device cost low so attribution scales horizontally
+
 *BLE Theft Auto: Aftermarket Vehicle-Control Security* #h(1fr) 2024 to 2026 \
 UC San Diego
-- Built an unsupervised device-discovery pipeline: DBSCAN clustering over a layered distance on advertisement structure (fields, order, lengths, contents, name prefixes) grouped 4,314 candidate devices into 267 clusters, which seeded the paper's per-cluster case studies
-- Built on-road BLE measurement infrastructure with OpenStreetMap spatial queries, and a statistical estimator that infers a BLE product's deployment scale from MAC address patterns in crowdsourced wardriving data (WiGLE), validated against Rivian's publicly announced sales figures; estimated 2.9 million vehicles exposed to the vulnerabilities we found
-- Reverse engineered the proprietary application-layer security protocols of all 6 evaluated aftermarket systems (KARR jointly with a co-author), decompiling Android and .NET companion apps with jadx, ILSpy, and Ghidra, and built working attacks demonstrating unauthorized vehicle control end to end
-- Designed a deterministic source-to-paper build system (versioned inputs, one-command reproduction of paper and artifacts) so every result in the paper could be independently reproduced
-- Coordinated responsible disclosure with affected vendors, prompting security improvements to a widely deployed system
+- Designed an unsupervised clustering method over raw wireless advertisement structure (4,314 candidate devices grouped into 267 clusters) to surface unknown aftermarket automotive systems without prior device lists
+- Built a geospatial measurement pipeline and a statistical deployment estimator over crowdsourced wardriving data, validated against Rivian's public sales figures, estimating 2.9 million vehicles exposed to the flaws we found
+- Reverse engineered the proprietary application-layer security protocols of all 6 evaluated aftermarket systems (KARR jointly with a co-author) from mobile apps and firmware, built end-to-end unauthorized control attacks, and coordinated responsible disclosure that prompted deployed fixes
+- Built a deterministic source-to-paper pipeline so every figure, table, and artifact reproduces with one command
 
-*Bluetooth Security Observatory (Wireless Wiki)* #h(1fr) Feb. 2024 to Present \
-UC San Diego; paper in preparation
-- Leading a longitudinal study of why BLE products keep shipping broken authentication: standard pairing assumes one owner and one phone, leaving shared devices (dealer-lot vehicles, building controllers, clinic equipment) to invent their own. Built an Android scanner app, a PostGIS pipeline with OpenStreetMap context (17 months of raw advertisements), and a verifiable knowledge graph (1,100+ products, 3× prior product-level coverage) anchored verbatim to primary sources
-- Built a self-hosted fleet of sandboxed agents to scale device attribution and security analysis: workers gather evidence through a least-privilege MCP gateway (read-only scan DB, app/firmware decompilation, and document tools), mechanical checks verify quotes and test vectors, and a lightweight auditor re-scores the full knowledge base in minutes
-- Audited 184 public BLE product CVEs: 73% bypass link-layer pairing altogether. Shared and personal devices do so at the same rate, but in opposite ways: shared devices ship hand-rolled authentication (59% vs. 22%), while personal devices ship none (57% vs. 18%; both _p_ < 10#super[-5])
-- Tracked the fix for CVE-2026-18411 over the air: five months after release, 85% of observed vehicles still broadcast the unpatched format while dealer lots were 98% patched. The observatory also surfaced two hardware-verified disclosures, in commercial refrigeration controllers and a clinical diagnostics hub
-
-*SciTra: Infrastructure for Benchmarking AI Research Agents* #h(1fr) Aug. 2026 to Present
-- Designed the infrastructure of SciTra, a benchmark and evaluation framework that measures whether AI agents make sound, cost-aware scientific decisions on open-ended research tasks scored by a standardized verifier: a Rust runtime (`scitra`) runs Claude Code, Codex, and Antigravity agents in sandboxed, reproducible Docker workspaces, scores their deliverables against a private rubric, and keeps an immutable archive of every run
-- Designed the task model that turns a refined scientific idea into plain files (public instructions, Docker environments, private evaluation), with qualification checks before a task is admitted
-- Built offline trajectory processing (agent skills and a local review workbench) for diagnosing agent behavior, and a dashboard for reviewing collected runs
+*SciTra: Benchmarking Scientific Decision-Making in AI Agents* #h(1fr) Aug. 2026 to Present
+- Designed an evaluation framework for measuring whether AI agents make sound, cost-aware scientific decisions on open-ended research tasks: a sandboxed runtime executes agents in reproducible workspaces, scores deliverables against private rubrics, and archives immutable trajectories for offline diagnosis
+- Defined a declarative task model (public instructions, isolated environments, private verification) with admission checks before tasks enter the benchmark
 
 #block(breakable: false)[
-*BLE-VM: Virtual BLE Lab* #h(1fr) Dec. 2026 to Present \
+*BLE-VM: Virtual Wireless Protocol Lab* #h(1fr) Dec. 2026 to Present \
 UC San Diego
-- Built a virtual BLE environment for lab experiments: device roles written in Rust or TypeScript run in an embedded QuickJS engine, one process per role, in multi-process BLE network simulations whose radio traffic is recorded in the Wireless Wiki trace format
-- Connected simulations to real phones (validated on a Pixel 9a), so the same experiment runs against virtual peers and live hardware
+- Built a virtual wireless protocol testbed where isolated device roles run in multi-process radio simulations and emit structured traces compatible with our field observatory
+- Bridged simulations to physical phones so the same protocol experiment and dynamic verification run against both virtual peers and real hardware
 ]
 
-*VAAS (Victim as a Service): LLM Scam Honeypot* #h(1fr) Mar. 2026 to Present
-- Designed an LLM-driven honeypot platform that poses as a scam victim and converses with scammers at scale, capturing every conversation with its full interaction context so scam strategies and escalation can be analyzed across campaigns
-- Built the platform end to end (Rust service backend, operator frontend, messaging-channel integration) as reusable research infrastructure for social-engineering measurement
+*VAAS (Victim as a Service): Automated Scam Honeypot* #h(1fr) Mar. 2026 to Present
+- Built a conversational honeypot platform that poses as a scam target at scale and records full interaction context so social-engineering strategies and escalation can be measured systematically across campaigns
 
 == Industry Experience
 #chiline()
 
 *Zoox: Software Engineer Intern, Firmware Tools* #h(1fr) June 2026 to Sept. 2026
-- Designed data pipelines that transform raw vehicle firmware validation outputs into structured, queryable tables, giving engineers a single data foundation for failure investigation instead of per-run log files
-- Modeled validation data around failure classification and root-cause triage, cutting the manual work needed to localize build failures and enabling future automated triage
-- Identified a security vulnerability during firmware-tools development and coordinated responsible disclosure with the Product Security team through investigation and remediation
+- Designed structured validation data pipelines that replaced per-run firmware log inspection with a queryable foundation for failure classification and root-cause triage
+- Identified a security vulnerability during firmware-tools development and coordinated responsible disclosure with the Product Security team through remediation
 
 == Education
 #chiline()
@@ -76,7 +71,7 @@ UC San Diego
 *B.S. in Computer Science and Engineering*, UC San Diego #h(1fr) Sept. 2019 to June 2023
 
 #v(4pt)
-*Skills:* large-scale measurement systems, BLE protocol and app reverse engineering (jadx, Ghidra, ILSpy), security and privacy measurement, geospatial analysis (PostGIS, OpenStreetMap), LLM agent systems (MCP); Rust, Python, C, Kotlin
+*Methods & Tools:* large-scale wireless measurement, statistical deployment estimation, protocol and binary reverse engineering (jadx, Ghidra, ILSpy), geospatial analysis (PostGIS, OpenStreetMap), sandboxed agent pipelines (MCP, Docker); Rust, Python, C, Kotlin
 
 *Course awards:* 1st place, CSE 123 Computer Networks final project (IP router in C with ARP, ICMP, and bitwise-optimized longest-prefix-match forwarding, Spring 2022); 1st place, CSE 190 embedded systems project (lowest-power BLE lost-item tracker on STM32 in C, Fall 2023)
 
