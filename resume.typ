@@ -33,7 +33,7 @@ Jerry Yu\*, Yibo Wei\*, Sumanth Rao, Mohak Vaswani, Jefferson Chien, Christian D
 *Wireless Wiki: Large-Scale Wireless Security Observatory* (paper in preparation) #h(1fr) Feb. 2024 to Present
 - Built a longitudinal wireless measurement platform capturing 17 months of raw field broadcasts
 - Designed a low-cost, scalable sandboxed agent fleet for automated device attribution and security triage
-- Created a verifiable knowledge base of 1,100+ wireless products (3× prior coverage) with automated quote checks
+- Created a knowledge base of 1,100+ wireless products (3× prior coverage) with automated evidence verification
 - Implemented a lightweight auditor that re-scores the full knowledge base in minutes when standards change
 - Found and responsibly disclosed hardware-verified flaws in commercial refrigeration and clinical devices
 
