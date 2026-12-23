@@ -54,8 +54,10 @@ UC San Diego
 - Bridged simulations to physical phones so the same protocol experiment and dynamic verification run against both virtual peers and real hardware
 ]
 
+#block(breakable: false)[
 *VAAS (Victim as a Service): Automated Scam Honeypot* #h(1fr) Mar. 2026 to Present
 - Built a conversational honeypot platform that poses as a scam target at scale and records full interaction context so social-engineering strategies and escalation can be measured systematically across campaigns
+]
 
 == Industry Experience
 #chiline()
