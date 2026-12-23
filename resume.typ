@@ -17,7 +17,7 @@ y2wei\@ucsd.edu |
 #link("https://linkedin.com/in/yibo-wei-05616322a")[LinkedIn] |
 #link("https://yibo-wei.com")[yibo-wei.com]
 
-PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study the security and privacy of wireless systems in the physical world. My work combines large-scale field measurement, protocol and binary reverse engineering, and automated, verifiable agent pipelines to uncover systemic flaws in deployed wireless devices and track whether fixes reach the field. My research exposed remote-control vulnerabilities affecting an estimated 2.9 million vehicles (USENIX Security 2026).
+PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study the security and privacy of wireless systems in the physical world. My work combines large-scale field measurement, protocol and binary reverse engineering, and automated, verifiable agent pipelines to uncover systemic flaws in deployed devices, measure whether fixes reach the field, and drive stronger wireless security standards.
 
 == Publications
 #chiline()
