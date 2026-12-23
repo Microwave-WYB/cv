@@ -41,19 +41,21 @@ UC San Diego
 *Bluetooth Security Observatory (Wireless Wiki)* #h(1fr) Feb. 2024 to Present \
 UC San Diego; paper in preparation
 - Leading a longitudinal, ecosystem-scale study of how Bluetooth devices are used in the wild, from what they do to how secure they are to who builds them, including how many personal devices, such as glucose monitors and cars, let strangers track their owners unknowingly
-- Built an Android app that turns commodity phones into programmable BLE scanners, feeding a PostGIS pipeline with OpenStreetMap context (12.9M advertisements to date)
-- Built an automated investigation pipeline in which LLM agents identify unknown devices through a least-privilege MCP gateway of 22 tools (read-only database role, egress-controlled network access), decompiling companion apps and firmware (jadx, apktool, Ghidra, ILSpy, blutter, binwalk), verify each finding against its evidence, and store it as a structured claim (166 cases; 2,720 entities; 1,008 claims, 961 citing evidence)
-- Closed the loop: the knowledge base compiles into signed bundles of 182 device profiles that the app uses to recognize devices on the phone
+- Built an Android app that turns commodity phones into programmable BLE scanners, feeding a PostGIS pipeline with OpenStreetMap context (13.1M+ advertisements to date)
+- Built an automated, sandboxed investigation pipeline in which agents identify unknown devices through a least-privilege MCP gateway (read-only database role, egress-controlled network access), decompiling companion apps and firmware (jadx, apktool, Ghidra, ILSpy, blutter, binwalk), cross-joining regulatory databases (FCC OET, openFDA), and anchoring every finding verbatim to content-addressed primary evidence (1,060+ products, 320+ companies, 4,800+ evidence-backed claims across 4,500+ verified sources)
+- Closed the loop: the knowledge graph compiles into signed bundles of 1,200+ advertisement fingerprints and 57 protocols that the app uses to recognize devices offline on the phone
 
 *SciTra: Infrastructure for Benchmarking AI Research Agents* #h(1fr) Aug. 2026 to Present
 - Designed the infrastructure of SciTra, a benchmark and evaluation framework that measures whether AI agents make sound, cost-aware scientific decisions on open-ended research tasks scored by a standardized verifier: a Rust runtime (`scitra`) runs Claude Code, Codex, and Antigravity agents in sandboxed, reproducible Docker workspaces, scores their deliverables against a private rubric, and keeps an immutable archive of every run
 - Designed the task model that turns a refined scientific idea into plain files (public instructions, Docker environments, private evaluation), with qualification checks before a task is admitted
 - Built offline trajectory processing (agent skills and a local review workbench) for diagnosing agent behavior, and a dashboard for reviewing collected runs
 
+#block(breakable: false)[
 *BLE-VM: Virtual BLE Lab* #h(1fr) Dec. 2026 to Present \
 UC San Diego
 - Built a virtual BLE environment for lab experiments: device roles written in Rust or TypeScript run in an embedded QuickJS engine, one process per role, in multi-process BLE network simulations whose radio traffic is recorded in the Wireless Wiki trace format
 - Connected simulations to real phones (validated on a Pixel 9a), so the same experiment runs against virtual peers and live hardware
+]
 
 *VAAS (Victim as a Service): LLM Scam Honeypot* #h(1fr) Mar. 2026 to Present
 - Designed an LLM-driven honeypot platform that poses as a scam victim and converses with scammers at scale, capturing every conversation with its full interaction context so scam strategies and escalation can be analyzed across campaigns
